@@ -1,0 +1,1965 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taman Bunga Ainur</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Cormorant+Garamond:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(to bottom, 
+                #0a0e1a 0%, 
+                #1a1f35 40%,
+                #2c3e50 70%, 
+                #34495e 100%);
+            overflow: hidden;
+            font-family: 'Cormorant Garamond', serif;
+            position: relative;
+        }
+
+        /* City skyline */
+        .city {
+            position: fixed;
+            bottom: 28%;
+            left: 0;
+            width: 100%;
+            height: 50%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .building {
+            position: absolute;
+            bottom: 0;
+            background: linear-gradient(to bottom, #1a1a2e, #16213e);
+            border-radius: 2px 2px 0 0;
+            opacity: 0.9;
+        }
+
+        .building-window {
+            position: absolute;
+            background: rgba(255, 230, 150, 0.8);
+            border-radius: 1px;
+            animation: window-flicker 3s ease-in-out infinite;
+        }
+
+        @keyframes window-flicker {
+            0%, 100% { opacity: 0.8; }
+            50% { opacity: 0.4; }
+        }
+
+        .building-lights {
+            position: absolute;
+            top: -5px;
+            width: 100%;
+            display: flex;
+            justify-content: space-around;
+        }
+
+        .antenna-light {
+            width: 3px;
+            height: 3px;
+            background: #ff0000;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #ff0000;
+            animation: blink 2s ease-in-out infinite;
+        }
+
+        @keyframes blink {
+            0%, 49%, 100% { opacity: 1; }
+            50%, 99% { opacity: 0.2; }
+        }
+
+        /* Stars background */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s ease-in-out infinite;
+        }
+
+        .moon {
+            position: fixed;
+            top: 10%;
+            right: 10%;
+            width: 80px;
+            height: 80px;
+            background: radial-gradient(circle at 30% 30%, #fff9e6, #ffe066);
+            border-radius: 50%;
+            box-shadow: 0 0 40px rgba(255, 224, 102, 0.6),
+                        0 0 80px rgba(255, 224, 102, 0.3);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .moon-crater {
+            position: absolute;
+            background: rgba(200, 180, 120, 0.3);
+            border-radius: 50%;
+        }
+
+        .moon-crater:nth-child(1) {
+            width: 15px;
+            height: 15px;
+            top: 20%;
+            left: 30%;
+        }
+
+        .moon-crater:nth-child(2) {
+            width: 10px;
+            height: 10px;
+            top: 50%;
+            left: 50%;
+        }
+
+        .moon-crater:nth-child(3) {
+            width: 8px;
+            height: 8px;
+            top: 65%;
+            left: 25%;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        .garden-container {
+            position: relative;
+            width: 90vw;
+            max-width: 1200px;
+            height: 80vh;
+            cursor: pointer;
+            perspective: 1000px;
+            z-index: 10;
+        }
+
+        .garden {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            padding-bottom: 10vh;
+        }
+
+        .ground {
+            position: absolute;
+            bottom: 0;
+            width: 120%;
+            height: 28%;
+            background: #2e7d32;
+            border-radius: 50% 50% 0 0 / 30% 30% 0 0;
+            left: -10%;
+            z-index: 1;
+        }
+
+        .grass {
+            position: absolute;
+            bottom: 0;
+            width: 120%;
+            height: 28%;
+            left: -10%;
+            background: 
+                repeating-linear-gradient(
+                    90deg,
+                    #66bb6a 0px,
+                    #81c784 1px,
+                    #4caf50 1px,
+                    #43a047 3px
+                ),
+                linear-gradient(to bottom,
+                    #4caf50 0%,
+                    #43a047 30%,
+                    #388e3c 60%,
+                    #2e7d32 100%);
+            border-radius: 50% 50% 0 0 / 30% 30% 0 0;
+            z-index: 2;
+        }
+
+        /* Flower clusters */
+        .flower-cluster {
+            position: absolute;
+            bottom: 17%;
+            display: flex;
+            gap: 15px;
+            animation: sway 4s ease-in-out infinite;
+            z-index: 5;
+        }
+
+        .flower-cluster.left {
+            left: 8%;
+            animation-delay: -1s;
+        }
+
+        .flower-cluster.left-center {
+            left: 28%;
+            animation-delay: -1.5s;
+        }
+
+        .flower-cluster.center {
+            left: 50%;
+            transform: translateX(-50%);
+            animation-delay: -0.5s;
+        }
+
+        .flower-cluster.right-center {
+            right: 28%;
+            animation-delay: -0.8s;
+        }
+
+        .flower-cluster.right {
+            right: 8%;
+            animation-delay: 0s;
+        }
+
+        .flower-cluster.back {
+            bottom: 26%;
+            opacity: 0.7;
+            filter: blur(1px);
+            z-index: 3;
+        }
+
+        @keyframes sway {
+            0%, 100% { transform: translateX(0) rotate(0deg); }
+            25% { transform: translateX(-5px) rotate(-2deg); }
+            75% { transform: translateX(5px) rotate(2deg); }
+        }
+
+        /* Individual flower */
+        .flower {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.3));
+        }
+
+        .bloom {
+            position: relative;
+            width: 80px;
+            height: 80px;
+            margin-bottom: -10px;
+            z-index: 2;
+        }
+
+        .flower.large .bloom {
+            width: 120px;
+            height: 120px;
+        }
+
+        .flower.small .bloom {
+            width: 60px;
+            height: 60px;
+        }
+
+        /* Rose-like petals */
+        .petal-layer {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .petal {
+            position: absolute;
+            width: 45%;
+            height: 65%;
+            border-radius: 60% 60% 50% 50%;
+            top: 50%;
+            left: 50%;
+            transform-origin: 50% 85%;
+            opacity: 0.9;
+        }
+
+        /* Different flower colors */
+        .flower.pink .petal { background: radial-gradient(ellipse at 30% 30%, #ffc0cb, #ff69b4, #ff1493); }
+        .flower.red .petal { background: radial-gradient(ellipse at 30% 30%, #ff6b6b, #ee5a6f, #c92a2a); }
+        .flower.purple .petal { background: radial-gradient(ellipse at 30% 30%, #e6b3ff, #b366ff, #8533ff); }
+        .flower.yellow .petal { background: radial-gradient(ellipse at 30% 30%, #fff59d, #ffeb3b, #fbc02d); }
+        .flower.peach .petal { background: radial-gradient(ellipse at 30% 30%, #ffccbc, #ff8a65, #ff6f00); }
+        .flower.lavender .petal { background: radial-gradient(ellipse at 30% 30%, #e1bee7, #ba68c8, #8e24aa); }
+
+        /* Petal arrangements */
+        .petal-layer.outer .petal:nth-child(1) { transform: translate(-50%, -50%) rotate(0deg); }
+        .petal-layer.outer .petal:nth-child(2) { transform: translate(-50%, -50%) rotate(60deg); }
+        .petal-layer.outer .petal:nth-child(3) { transform: translate(-50%, -50%) rotate(120deg); }
+        .petal-layer.outer .petal:nth-child(4) { transform: translate(-50%, -50%) rotate(180deg); }
+        .petal-layer.outer .petal:nth-child(5) { transform: translate(-50%, -50%) rotate(240deg); }
+        .petal-layer.outer .petal:nth-child(6) { transform: translate(-50%, -50%) rotate(300deg); }
+
+        .petal-layer.middle {
+            transform: translate(-50%, -50%) scale(0.75) rotate(30deg);
+        }
+
+        .petal-layer.inner {
+            transform: translate(-50%, -50%) scale(0.5) rotate(15deg);
+        }
+
+        .flower-center {
+            position: absolute;
+            width: 25%;
+            height: 25%;
+            background: radial-gradient(circle, #ffd700, #ffed4e, #ff9800);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.6);
+            z-index: 10;
+        }
+
+        /* Stems and leaves */
+        .stem {
+            width: 6px;
+            height: 100px;
+            background: linear-gradient(to right, #2d5016, #4caf50, #2d5016);
+            border-radius: 3px;
+            position: relative;
+        }
+
+        .flower.large .stem {
+            height: 140px;
+            width: 8px;
+        }
+
+        .flower.small .stem {
+            height: 70px;
+            width: 5px;
+        }
+
+        .leaf {
+            position: absolute;
+            width: 30px;
+            height: 18px;
+            background: linear-gradient(135deg, #66bb6a 0%, #2e7d32 100%);
+            border-radius: 0 100% 50% 100%;
+            transform-origin: 0% 50%;
+        }
+
+        .leaf.left {
+            left: -25px;
+            top: 40%;
+            transform: rotate(-30deg);
+        }
+
+        .leaf.right {
+            right: -25px;
+            top: 60%;
+            transform: rotate(30deg) scaleX(-1);
+        }
+
+        /* Instruction text */
+        .instruction {
+            position: absolute;
+            bottom: 5%;
+            left: 50%;
+            transform: translateX(-50%);
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 24px;
+            font-family: 'Playfair Display', serif;
+            font-weight: 400;
+            letter-spacing: 2px;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+            animation: float 3s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 100;
+            text-align: center;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(-10px); }
+        }
+
+        .instruction.hide {
+            opacity: 0;
+            transition: opacity 1s ease;
+        }
+
+        /* Fireworks */
+        .firework {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        /* Name reveal */
+        .name-container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            opacity: 0;
+            pointer-events: none;
+            text-align: center;
+            z-index: 1000;
+        }
+
+        .name-container.active {
+            animation: name-appear 2s ease-out forwards;
+        }
+
+        @keyframes name-appear {
+            0% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0.3);
+            }
+            50% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1.1);
+            }
+            100% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1);
+            }
+        }
+
+        .name-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 72px;
+            font-weight: 900;
+            background: linear-gradient(135deg, 
+                #fff 0%, 
+                #ffe0f0 25%,
+                #ffc0e0 50%,
+                #ff80c0 75%,
+                #ff4da6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            filter: drop-shadow(0 0 30px rgba(255, 255, 255, 0.8));
+            letter-spacing: 4px;
+            line-height: 1.3;
+            animation: text-glow 3s ease-in-out infinite;
+            margin-bottom: 20px;
+        }
+
+        @keyframes text-glow {
+            0%, 100% { 
+                filter: drop-shadow(0 0 30px rgba(255, 192, 224, 0.8));
+            }
+            50% { 
+                filter: drop-shadow(0 0 50px rgba(255, 77, 166, 1));
+            }
+        }
+
+        .love-emotes {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            font-size: 48px;
+            margin-top: 20px;
+        }
+
+        .love-emote {
+            display: inline-block;
+            animation: bounce 1s ease-in-out infinite;
+        }
+
+        .love-emote:nth-child(1) { animation-delay: 0s; }
+        .love-emote:nth-child(2) { animation-delay: 0.2s; }
+        .love-emote:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-15px) scale(1.2); }
+        }
+
+        /* Floating hearts */
+        .heart {
+            position: absolute;
+            font-size: 30px;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        @media (max-width: 768px) {
+            .name-text {
+                font-size: 36px;
+            }
+            
+            .instruction {
+                font-size: 18px;
+            }
+            
+            .flower.large .bloom {
+                width: 90px;
+                height: 90px;
+            }
+            
+            .bloom {
+                width: 60px;
+                height: 60px;
+            }
+            
+            .flower.small .bloom {
+                width: 45px;
+                height: 45px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Stars -->
+    <div class="stars" id="stars"></div>
+
+    <!-- Moon -->
+    <div class="moon">
+        <div class="moon-crater"></div>
+        <div class="moon-crater"></div>
+        <div class="moon-crater"></div>
+    </div>
+
+    <!-- City Skyline -->
+    <div class="city" id="city"></div>
+
+    <!-- Garden -->
+    <div class="garden-container" id="gardenContainer">
+        <div class="garden">
+            <div class="ground"></div>
+            <div class="grass"></div>
+
+            <!-- Left cluster -->
+            <div class="flower-cluster left">
+                <div class="flower pink large">
+                    <div class="bloom">
+                        <div class="petal-layer outer">
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                        </div>
+                        <div class="petal-layer middle">
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                        </div>
+                        <div class="petal-layer inner">
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                        </div>
+                        <div class="flower-center"></div>
+                    </div>
+                    <div class="stem">
+                        <div class="leaf left"></div>
+                        <div class="leaf right"></div>
+                    </div>
+                </div>
+
+                <div class="flower red">
+                    <div class="bloom">
+                        <div class="petal-layer outer">
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                        </div>
+                        <div class="petal-layer middle">
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                        </div>
+                        <div class="petal-layer inner">
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                        </div>
+                        <div class="flower-center"></div>
+                    </div>
+                    <div class="stem">
+                        <div class="leaf left"></div>
+                        <div class="leaf right"></div>
+                    </div>
+                </div>
+
+                <div class="flower purple small">
+                    <div class="bloom">
+                        <div class="petal-layer outer">
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                        </div>
+                        <div class="petal-layer middle">
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                        </div>
+                        <div class="petal-layer inner">
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                        </div>
+                        <div class="flower-center"></div>
+                    </div>
+                    <div class="stem">
+                        <div class="leaf left"></div>
+                        <div class="leaf right"></div>
+                    </div>
+                </div>
+
+                <div class="flower yellow small">
+                    <div class="bloom">
+                        <div class="petal-layer outer">
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                        </div>
+                        <div class="petal-layer middle">
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                        </div>
+                        <div class="petal-layer inner">
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                        </div>
+                        <div class="flower-center"></div>
+                    </div>
+                    <div class="stem">
+                        <div class="leaf left"></div>
+                        <div class="leaf right"></div>
+                    </div>
+                </div>
+
+                <div class="flower lavender">
+                    <div class="bloom">
+                        <div class="petal-layer outer">
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                        </div>
+                        <div class="petal-layer middle">
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                        </div>
+                        <div class="petal-layer inner">
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                        </div>
+                        <div class="flower-center"></div>
+                    </div>
+                    <div class="stem">
+                        <div class="leaf left"></div>
+                        <div class="leaf right"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Left-Center cluster -->
+            <div class="flower-cluster left-center">
+                <div class="flower lavender">
+                    <div class="bloom">
+                        <div class="petal-layer outer">
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                        </div>
+                        <div class="petal-layer middle">
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                        </div>
+                        <div class="petal-layer inner">
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                        </div>
+                        <div class="flower-center"></div>
+                    </div>
+                    <div class="stem">
+                        <div class="leaf left"></div>
+                        <div class="leaf right"></div>
+                    </div>
+                </div>
+
+                <div class="flower pink large">
+                    <div class="bloom">
+                        <div class="petal-layer outer">
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                        </div>
+                        <div class="petal-layer middle">
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                        </div>
+                        <div class="petal-layer inner">
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                        </div>
+                        <div class="flower-center"></div>
+                    </div>
+                    <div class="stem">
+                        <div class="leaf left"></div>
+                        <div class="leaf right"></div>
+                    </div>
+                </div>
+
+                <div class="flower yellow">
+                    <div class="bloom">
+                        <div class="petal-layer outer">
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                        </div>
+                        <div class="petal-layer middle">
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                        </div>
+                        <div class="petal-layer inner">
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                        </div>
+                        <div class="flower-center"></div>
+                    </div>
+                    <div class="stem">
+                        <div class="leaf left"></div>
+                        <div class="leaf right"></div>
+                    </div>
+                </div>
+
+                <div class="flower red small">
+                    <div class="bloom">
+                        <div class="petal-layer outer">
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                        </div>
+                        <div class="petal-layer middle">
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                        </div>
+                        <div class="petal-layer inner">
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                        </div>
+                        <div class="flower-center"></div>
+                    </div>
+                    <div class="stem">
+                        <div class="leaf left"></div>
+                        <div class="leaf right"></div>
+                    </div>
+                </div>
+
+                <div class="flower peach">
+                    <div class="bloom">
+                        <div class="petal-layer outer">
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                        </div>
+                        <div class="petal-layer middle">
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                        </div>
+                        <div class="petal-layer inner">
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                        </div>
+                        <div class="flower-center"></div>
+                    </div>
+                    <div class="stem">
+                        <div class="leaf left"></div>
+                        <div class="leaf right"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Center cluster -->
+            <div class="flower-cluster center">
+                <div class="flower yellow small">
+                    <div class="bloom">
+                        <div class="petal-layer outer">
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                        </div>
+                        <div class="petal-layer middle">
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                        </div>
+                        <div class="petal-layer inner">
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                        </div>
+                        <div class="flower-center"></div>
+                    </div>
+                    <div class="stem">
+                        <div class="leaf left"></div>
+                        <div class="leaf right"></div>
+                    </div>
+                </div>
+
+                <div class="flower peach large">
+                    <div class="bloom">
+                        <div class="petal-layer outer">
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                        </div>
+                        <div class="petal-layer middle">
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                        </div>
+                        <div class="petal-layer inner">
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                        </div>
+                        <div class="flower-center"></div>
+                    </div>
+                    <div class="stem">
+                        <div class="leaf left"></div>
+                        <div class="leaf right"></div>
+                    </div>
+                </div>
+
+                <div class="flower lavender">
+                    <div class="bloom">
+                        <div class="petal-layer outer">
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                        </div>
+                        <div class="petal-layer middle">
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                        </div>
+                        <div class="petal-layer inner">
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                        </div>
+                        <div class="flower-center"></div>
+                    </div>
+                    <div class="stem">
+                        <div class="leaf left"></div>
+                        <div class="leaf right"></div>
+                    </div>
+                </div>
+
+                <div class="flower pink small">
+                    <div class="bloom">
+                        <div class="petal-layer outer">
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                        </div>
+                        <div class="petal-layer middle">
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                        </div>
+                        <div class="petal-layer inner">
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                        </div>
+                        <div class="flower-center"></div>
+                    </div>
+                    <div class="stem">
+                        <div class="leaf left"></div>
+                        <div class="leaf right"></div>
+                    </div>
+                </div>
+
+                <div class="flower purple">
+                    <div class="bloom">
+                        <div class="petal-layer outer">
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                        </div>
+                        <div class="petal-layer middle">
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                        </div>
+                        <div class="petal-layer inner">
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                        </div>
+                        <div class="flower-center"></div>
+                    </div>
+                    <div class="stem">
+                        <div class="leaf left"></div>
+                        <div class="leaf right"></div>
+                    </div>
+                </div>
+
+                <div class="flower red">
+                    <div class="bloom">
+                        <div class="petal-layer outer">
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                        </div>
+                        <div class="petal-layer middle">
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                        </div>
+                        <div class="petal-layer inner">
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                        </div>
+                        <div class="flower-center"></div>
+                    </div>
+                    <div class="stem">
+                        <div class="leaf left"></div>
+                        <div class="leaf right"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right-Center cluster -->
+            <div class="flower-cluster right-center">
+                <div class="flower purple small">
+                    <div class="bloom">
+                        <div class="petal-layer outer">
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                        </div>
+                        <div class="petal-layer middle">
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                        </div>
+                        <div class="petal-layer inner">
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                        </div>
+                        <div class="flower-center"></div>
+                    </div>
+                    <div class="stem">
+                        <div class="leaf left"></div>
+                        <div class="leaf right"></div>
+                    </div>
+                </div>
+
+                <div class="flower red large">
+                    <div class="bloom">
+                        <div class="petal-layer outer">
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                        </div>
+                        <div class="petal-layer middle">
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                        </div>
+                        <div class="petal-layer inner">
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                        </div>
+                        <div class="flower-center"></div>
+                    </div>
+                    <div class="stem">
+                        <div class="leaf left"></div>
+                        <div class="leaf right"></div>
+                    </div>
+                </div>
+
+                <div class="flower lavender">
+                    <div class="bloom">
+                        <div class="petal-layer outer">
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                        </div>
+                        <div class="petal-layer middle">
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                        </div>
+                        <div class="petal-layer inner">
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                        </div>
+                        <div class="flower-center"></div>
+                    </div>
+                    <div class="stem">
+                        <div class="leaf left"></div>
+                        <div class="leaf right"></div>
+                    </div>
+                </div>
+
+                <div class="flower yellow">
+                    <div class="bloom">
+                        <div class="petal-layer outer">
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                        </div>
+                        <div class="petal-layer middle">
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                        </div>
+                        <div class="petal-layer inner">
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                        </div>
+                        <div class="flower-center"></div>
+                    </div>
+                    <div class="stem">
+                        <div class="leaf left"></div>
+                        <div class="leaf right"></div>
+                    </div>
+                </div>
+
+                <div class="flower pink">
+                    <div class="bloom">
+                        <div class="petal-layer outer">
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                        </div>
+                        <div class="petal-layer middle">
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                        </div>
+                        <div class="petal-layer inner">
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                        </div>
+                        <div class="flower-center"></div>
+                    </div>
+                    <div class="stem">
+                        <div class="leaf left"></div>
+                        <div class="leaf right"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right cluster -->
+            <div class="flower-cluster right">
+                <div class="flower purple">
+                    <div class="bloom">
+                        <div class="petal-layer outer">
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                        </div>
+                        <div class="petal-layer middle">
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                        </div>
+                        <div class="petal-layer inner">
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                        </div>
+                        <div class="flower-center"></div>
+                    </div>
+                    <div class="stem">
+                        <div class="leaf left"></div>
+                        <div class="leaf right"></div>
+                    </div>
+                </div>
+
+                <div class="flower yellow large">
+                    <div class="bloom">
+                        <div class="petal-layer outer">
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                        </div>
+                        <div class="petal-layer middle">
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                        </div>
+                        <div class="petal-layer inner">
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                        </div>
+                        <div class="flower-center"></div>
+                    </div>
+                    <div class="stem">
+                        <div class="leaf left"></div>
+                        <div class="leaf right"></div>
+                    </div>
+                </div>
+
+                <div class="flower red small">
+                    <div class="bloom">
+                        <div class="petal-layer outer">
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                        </div>
+                        <div class="petal-layer middle">
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                        </div>
+                        <div class="petal-layer inner">
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                        </div>
+                        <div class="flower-center"></div>
+                    </div>
+                    <div class="stem">
+                        <div class="leaf left"></div>
+                        <div class="leaf right"></div>
+                    </div>
+                </div>
+
+                <div class="flower peach">
+                    <div class="bloom">
+                        <div class="petal-layer outer">
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                        </div>
+                        <div class="petal-layer middle">
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                        </div>
+                        <div class="petal-layer inner">
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                        </div>
+                        <div class="flower-center"></div>
+                    </div>
+                    <div class="stem">
+                        <div class="leaf left"></div>
+                        <div class="leaf right"></div>
+                    </div>
+                </div>
+
+                <div class="flower pink large">
+                    <div class="bloom">
+                        <div class="petal-layer outer">
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                        </div>
+                        <div class="petal-layer middle">
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                        </div>
+                        <div class="petal-layer inner">
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                        </div>
+                        <div class="flower-center"></div>
+                    </div>
+                    <div class="stem">
+                        <div class="leaf left"></div>
+                        <div class="leaf right"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Background clusters for depth -->
+            <div class="flower-cluster back left" style="left: 20%;">
+                <div class="flower purple small">
+                    <div class="bloom">
+                        <div class="petal-layer outer">
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                        </div>
+                        <div class="petal-layer middle">
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                        </div>
+                        <div class="flower-center"></div>
+                    </div>
+                    <div class="stem">
+                        <div class="leaf left"></div>
+                    </div>
+                </div>
+                <div class="flower pink small">
+                    <div class="bloom">
+                        <div class="petal-layer outer">
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                        </div>
+                        <div class="petal-layer middle">
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                        </div>
+                        <div class="flower-center"></div>
+                    </div>
+                    <div class="stem">
+                        <div class="leaf right"></div>
+                    </div>
+                </div>
+                <div class="flower yellow small">
+                    <div class="bloom">
+                        <div class="petal-layer outer">
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                        </div>
+                        <div class="petal-layer middle">
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                        </div>
+                        <div class="flower-center"></div>
+                    </div>
+                    <div class="stem">
+                        <div class="leaf left"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flower-cluster back center" style="left: 45%;">
+                <div class="flower yellow small">
+                    <div class="bloom">
+                        <div class="petal-layer outer">
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                        </div>
+                        <div class="petal-layer middle">
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                        </div>
+                        <div class="flower-center"></div>
+                    </div>
+                    <div class="stem">
+                        <div class="leaf left"></div>
+                    </div>
+                </div>
+                <div class="flower lavender small">
+                    <div class="bloom">
+                        <div class="petal-layer outer">
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                        </div>
+                        <div class="petal-layer middle">
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                        </div>
+                        <div class="flower-center"></div>
+                    </div>
+                    <div class="stem">
+                        <div class="leaf right"></div>
+                    </div>
+                </div>
+                <div class="flower red small">
+                    <div class="bloom">
+                        <div class="petal-layer outer">
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                        </div>
+                        <div class="petal-layer middle">
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                        </div>
+                        <div class="flower-center"></div>
+                    </div>
+                    <div class="stem">
+                        <div class="leaf left"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="flower-cluster back right" style="right: 20%;">
+                <div class="flower red small">
+                    <div class="bloom">
+                        <div class="petal-layer outer">
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                        </div>
+                        <div class="petal-layer middle">
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                        </div>
+                        <div class="flower-center"></div>
+                    </div>
+                    <div class="stem">
+                        <div class="leaf left"></div>
+                    </div>
+                </div>
+                <div class="flower peach small">
+                    <div class="bloom">
+                        <div class="petal-layer outer">
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                        </div>
+                        <div class="petal-layer middle">
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                        </div>
+                        <div class="flower-center"></div>
+                    </div>
+                    <div class="stem">
+                        <div class="leaf right"></div>
+                    </div>
+                </div>
+                <div class="flower purple small">
+                    <div class="bloom">
+                        <div class="petal-layer outer">
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                        </div>
+                        <div class="petal-layer middle">
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                            <div class="petal"></div>
+                        </div>
+                        <div class="flower-center"></div>
+                    </div>
+                    <div class="stem">
+                        <div class="leaf left"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Instruction -->
+    <div class="instruction" id="instruction">Sentuh taman bunga ✨</div>
+
+    <!-- Name reveal -->
+    <div class="name-container" id="nameContainer">
+        <div class="name-text">Ainur Rofiqotul Widha</div>
+        <div class="love-emotes">
+            <span class="love-emote">💕</span>
+            <span class="love-emote">💖</span>
+            <span class="love-emote">💕</span>
+        </div>
+    </div>
+
+    <script>
+        // Create stars
+        const starsContainer = document.getElementById('stars');
+        for (let i = 0; i < 200; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.left = Math.random() * 100 + '%';
+            star.style.top = Math.random() * 70 + '%';
+            star.style.animationDelay = Math.random() * 3 + 's';
+            const size = Math.random() > 0.8 ? '3px' : '2px';
+            star.style.width = size;
+            star.style.height = size;
+            starsContainer.appendChild(star);
+        }
+
+        // Create city skyline
+        const city = document.getElementById('city');
+        const buildingConfigs = [
+            { left: '2%', width: '8%', height: '60%' },
+            { left: '11%', width: '6%', height: '70%' },
+            { left: '18%', width: '10%', height: '80%' },
+            { left: '29%', width: '7%', height: '65%' },
+            { left: '37%', width: '9%', height: '75%' },
+            { left: '47%', width: '8%', height: '85%' },
+            { left: '56%', width: '11%', height: '73%' },
+            { left: '68%', width: '7%', height: '63%' },
+            { left: '76%', width: '9%', height: '77%' },
+            { left: '86%', width: '8%', height: '68%' },
+            { left: '95%', width: '6%', height: '57%' }
+        ];
+
+        buildingConfigs.forEach(config => {
+            const building = document.createElement('div');
+            building.className = 'building';
+            building.style.left = config.left;
+            building.style.width = config.width;
+            building.style.height = config.height;
+
+            // Add antenna lights on top
+            const lights = document.createElement('div');
+            lights.className = 'building-lights';
+            const light1 = document.createElement('div');
+            light1.className = 'antenna-light';
+            light1.style.animationDelay = Math.random() * 2 + 's';
+            lights.appendChild(light1);
+            building.appendChild(lights);
+
+            // Add windows
+            const buildingWidth = window.innerWidth * parseFloat(config.width) / 100;
+            const buildingHeight = window.innerHeight * 0.5 * parseFloat(config.height) / 100;
+            const cols = Math.floor(buildingWidth / 12);
+            const rows = Math.floor(buildingHeight / 15);
+
+            for (let row = 0; row < rows; row++) {
+                for (let col = 0; col < cols; col++) {
+                    if (Math.random() > 0.3) { // 70% chance of lit window
+                        const window = document.createElement('div');
+                        window.className = 'building-window';
+                        window.style.width = '6px';
+                        window.style.height = '8px';
+                        window.style.left = (col * 12 + 3) + 'px';
+                        window.style.top = (row * 15 + 10) + 'px';
+                        window.style.animationDelay = Math.random() * 3 + 's';
+                        building.appendChild(window);
+                    }
+                }
+            }
+
+            city.appendChild(building);
+        });
+
+        const gardenContainer = document.getElementById('gardenContainer');
+        const nameContainer = document.getElementById('nameContainer');
+        const instruction = document.getElementById('instruction');
+        let hasClicked = false;
+
+        // Fireworks function
+        function createFirework(x, y) {
+            const colors = ['#ff6b6b', '#4ecdc4', '#45b7d1', '#f7dc6f', '#bb8fce', '#85c1e2', '#ff69b4', '#ffa500', '#ff1493', '#00ff00', '#ffff00', '#ff00ff'];
+            const particles = 80;
+
+            // Main explosion
+            for (let i = 0; i < particles; i++) {
+                const firework = document.createElement('div');
+                firework.className = 'firework';
+                firework.style.left = x + 'px';
+                firework.style.top = y + 'px';
+                firework.style.background = colors[Math.floor(Math.random() * colors.length)];
+                firework.style.width = '6px';
+                firework.style.height = '6px';
+                firework.style.boxShadow = `0 0 10px ${colors[Math.floor(Math.random() * colors.length)]}`;
+                
+                const angle = (Math.PI * 2 * i) / particles;
+                const velocity = 150 + Math.random() * 200;
+                const tx = Math.cos(angle) * velocity;
+                const ty = Math.sin(angle) * velocity;
+                
+                document.body.appendChild(firework);
+                
+                firework.animate([
+                    { 
+                        transform: 'translate(0, 0) scale(1)',
+                        opacity: 1 
+                    },
+                    { 
+                        transform: `translate(${tx * 0.7}px, ${ty * 0.7}px) scale(1.5)`,
+                        opacity: 1,
+                        offset: 0.5
+                    },
+                    { 
+                        transform: `translate(${tx}px, ${ty}px) scale(0.3)`,
+                        opacity: 0 
+                    }
+                ], {
+                    duration: 1200 + Math.random() * 600,
+                    easing: 'cubic-bezier(0, .9, .57, 1)'
+                });
+                
+                setTimeout(() => firework.remove(), 2000);
+            }
+
+            // Secondary sparkles
+            setTimeout(() => {
+                for (let i = 0; i < 40; i++) {
+                    const sparkle = document.createElement('div');
+                    sparkle.className = 'firework';
+                    sparkle.style.left = x + 'px';
+                    sparkle.style.top = y + 'px';
+                    sparkle.style.background = '#ffffff';
+                    sparkle.style.width = '3px';
+                    sparkle.style.height = '3px';
+                    sparkle.style.boxShadow = '0 0 15px #ffffff';
+                    
+                    const angle = (Math.PI * 2 * i) / 40;
+                    const velocity = 50 + Math.random() * 100;
+                    const tx = Math.cos(angle) * velocity;
+                    const ty = Math.sin(angle) * velocity;
+                    
+                    document.body.appendChild(sparkle);
+                    
+                    sparkle.animate([
+                        { 
+                            transform: 'translate(0, 0) scale(1)',
+                            opacity: 1 
+                        },
+                        { 
+                            transform: `translate(${tx}px, ${ty}px) scale(0)`,
+                            opacity: 0 
+                        }
+                    ], {
+                        duration: 800,
+                        easing: 'ease-out'
+                    });
+                    
+                    setTimeout(() => sparkle.remove(), 1000);
+                }
+            }, 400);
+        }
+
+        // Multiple fireworks
+        function triggerFireworks() {
+            const positions = [
+                { x: window.innerWidth * 0.15, y: window.innerHeight * 0.25 },
+                { x: window.innerWidth * 0.5, y: window.innerHeight * 0.15 },
+                { x: window.innerWidth * 0.85, y: window.innerHeight * 0.25 },
+                { x: window.innerWidth * 0.3, y: window.innerHeight * 0.4 },
+                { x: window.innerWidth * 0.7, y: window.innerHeight * 0.4 },
+                { x: window.innerWidth * 0.25, y: window.innerHeight * 0.55 },
+                { x: window.innerWidth * 0.75, y: window.innerHeight * 0.55 },
+            ];
+
+            // First wave
+            positions.forEach((pos, index) => {
+                setTimeout(() => {
+                    createFirework(pos.x, pos.y);
+                }, index * 150);
+            });
+
+            // Second wave
+            setTimeout(() => {
+                positions.forEach((pos, index) => {
+                    setTimeout(() => {
+                        createFirework(
+                            pos.x + (Math.random() - 0.5) * 150,
+                            pos.y + (Math.random() - 0.5) * 100
+                        );
+                    }, index * 120);
+                });
+            }, 1200);
+
+            // Third wave - grand finale
+            setTimeout(() => {
+                for (let i = 0; i < 10; i++) {
+                    setTimeout(() => {
+                        createFirework(
+                            window.innerWidth * (0.2 + Math.random() * 0.6),
+                            window.innerHeight * (0.2 + Math.random() * 0.4)
+                        );
+                    }, i * 100);
+                }
+            }, 2500);
+        }
+
+        // Floating hearts
+        function createFloatingHearts() {
+            const hearts = ['💕', '💖', '💗', '💓', '💝', '💞', '💘'];
+            
+            for (let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'heart';
+                    heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                    heart.style.left = Math.random() * 100 + '%';
+                    heart.style.top = '100%';
+                    heart.style.fontSize = (20 + Math.random() * 30) + 'px';
+                    
+                    document.body.appendChild(heart);
+                    
+                    heart.animate([
+                        { 
+                            transform: 'translateY(0) rotate(0deg)',
+                            opacity: 0 
+                        },
+                        { 
+                            transform: `translateY(-${window.innerHeight + 100}px) rotate(${Math.random() * 360}deg)`,
+                            opacity: 1,
+                            offset: 0.3
+                        },
+                        { 
+                            transform: `translateY(-${window.innerHeight + 200}px) rotate(${Math.random() * 720}deg)`,
+                            opacity: 0 
+                        }
+                    ], {
+                        duration: 3000 + Math.random() * 2000,
+                        easing: 'ease-out'
+                    });
+                    
+                    setTimeout(() => heart.remove(), 5000);
+                }, i * 100);
+            }
+        }
+
+        // Main click handler
+        function handleClick() {
+            if (hasClicked) return;
+            hasClicked = true;
+
+            instruction.classList.add('hide');
+            
+            // Trigger all effects
+            triggerFireworks();
+            createFloatingHearts();
+            
+            // Show name after short delay
+            setTimeout(() => {
+                nameContainer.classList.add('active');
+            }, 500);
+
+            // Continue hearts periodically
+            setTimeout(() => {
+                createFloatingHearts();
+            }, 2000);
+
+            setTimeout(() => {
+                createFloatingHearts();
+            }, 4000);
+        }
+
+        gardenContainer.addEventListener('click', handleClick);
+        gardenContainer.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            handleClick();
+        });
+    </script>
+</body>
+</html>
